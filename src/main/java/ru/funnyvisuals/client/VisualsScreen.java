@@ -43,7 +43,9 @@ public final class VisualsScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        renderBackground(graphics, mouseX, mouseY, partialTick);
+        // Avoid Screen.renderBackground(): in Minecraft 1.21.11 it may request
+        // a second blur pass in the same frame when other mods also blur screens.
+        graphics.fill(0, 0, this.width, this.height, 0xC0101018);
         graphics.drawCenteredString(font, title, width / 2, 20, 0xFFFFFF);
         graphics.drawCenteredString(font, "Клиентские визуальные модули", width / 2, 33, 0xA9B7C6);
         super.render(graphics, mouseX, mouseY, partialTick);
