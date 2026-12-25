@@ -85,7 +85,7 @@ public final class VisualClientEvents {
         }
         if (VisualSettings.enabled(VisualModule.ARMOR_HUD)) {
             int x = 8;
-            for (ItemStack stack : mc.player.getArmorSlots()) {
+            for (ItemStack stack : mc.player.getInventory().armor) {
                 if (!stack.isEmpty()) {
                     g.renderItem(stack, x, y);
                     g.renderItemDecorations(mc.font, stack, x, y);
