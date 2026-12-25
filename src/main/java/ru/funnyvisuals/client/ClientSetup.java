@@ -10,7 +10,7 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import org.lwjgl.glfw.GLFW;
 
-@EventBusSubscriber(modid = "funnyvisuals", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = "funnyvisuals", value = Dist.CLIENT)
 public final class ClientSetup {
     public static final KeyMapping OPEN_MENU = new KeyMapping(
             "key.funnyvisuals.open_menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT,
