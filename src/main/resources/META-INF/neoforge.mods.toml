@@ -1,0 +1,24 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="funnyvisuals"
+version="${file.jarVersion}"
+displayName="FunnyVisuals"
+authors="FunnyVisuals Team"
+description='''Client-side visual customization mod.''' 
+
+[[dependencies.funnyvisuals]]
+modId="neoforge"
+type="required"
+versionRange="[21.11.48,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.funnyvisuals]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.11,1.22)"
+ordering="NONE"
+side="CLIENT"
