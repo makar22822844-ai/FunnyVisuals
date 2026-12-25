@@ -22,13 +22,18 @@ public final class VisualsScreen extends Screen {
         int y = 48;
         for (int i = start; i < end; i++) {
             VisualModule module = modules[i];
-            String state = VisualSettings.enabled(module) ? "§aВКЛ" : "§cВЫКЛ";
-            addRenderableWidget(Button.builder(
+            String state = !module.implemented() ? "§7СКОРО" :
+                    (VisualSettings.enabled(module) ? "§aВКЛ" : "§cВЫКЛ");
+            Button button = Button.builder(
                     Component.literal(module.title() + "  " + state),
-                    button -> {
-                        VisualSettings.toggle(module);
-                        init();
-                    }).bounds(width / 2 - 115, y, 230, 22).build());
+                    b -> {
+                        if (module.implemented()) {
+                            VisualSettings.toggle(module);
+                            init();
+                        }
+                    }).bounds(width / 2 - 115, y, 230, 22).build();
+            button.active = module.implemented();
+            addRenderableWidget(button);
             y += 27;
         }
         addRenderableWidget(Button.builder(Component.literal("←"), b -> { page = Math.max(0, page - 1); init(); })
@@ -43,11 +48,9 @@ public final class VisualsScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        // Avoid Screen.renderBackground(): in Minecraft 1.21.11 it may request
-        // a second blur pass in the same frame when other mods also blur screens.
         graphics.fill(0, 0, this.width, this.height, 0xC0101018);
         graphics.drawCenteredString(font, title, width / 2, 20, 0xFFFFFF);
-        graphics.drawCenteredString(font, "Клиентские визуальные модули", width / 2, 33, 0xA9B7C6);
+        graphics.drawCenteredString(font, "Рабочие функции доступны; серые — ещё в разработке", width / 2, 33, 0xA9B7C6);
         super.render(graphics, mouseX, mouseY, partialTick);
     }
 
