@@ -106,20 +106,23 @@ public final class VisualClientEvents {
             int y = HudLayout.getY(HudLayout.Element.COOLDOWNS);
             float scale = HudLayout.getScale(HudLayout.Element.COOLDOWNS);
 
-            g.pose().pushPose();
-            g.pose().translate(x, y, 0);
-            g.pose().scale(scale, scale, 1.0F);
+            g.pose().pushMatrix();
+            g.pose().translate((float) x, (float) y);
+            g.pose().scale(scale, scale);
+
             int width = 82;
             g.fill(0, 2, width, 8, 0xA0000000);
             g.fill(0, 2, Math.round(width * cooldown), 8, 0xFF55DDAA);
             draw(g, mc, "Атака " + Math.round(cooldown * 100) + "%", width + 5, 0, 0xFFFFFF);
-            g.pose().popPose();
+
+            g.pose().popMatrix();
         }
 
         if (VisualSettings.enabled(VisualModule.ARMOR_HUD)) {
             int x = HudLayout.getX(HudLayout.Element.ARMOR, g.guiWidth());
             int y = HudLayout.getY(HudLayout.Element.ARMOR);
             float scale = HudLayout.getScale(HudLayout.Element.ARMOR);
+
             EquipmentSlot[] armorSlots = {
                     EquipmentSlot.HEAD,
                     EquipmentSlot.CHEST,
@@ -127,9 +130,10 @@ public final class VisualClientEvents {
                     EquipmentSlot.FEET
             };
 
-            g.pose().pushPose();
-            g.pose().translate(x, y, 0);
-            g.pose().scale(scale, scale, 1.0F);
+            g.pose().pushMatrix();
+            g.pose().translate((float) x, (float) y);
+            g.pose().scale(scale, scale);
+
             int itemX = 0;
             for (EquipmentSlot slot : armorSlots) {
                 ItemStack stack = mc.player.getItemBySlot(slot);
@@ -139,14 +143,19 @@ public final class VisualClientEvents {
                 }
                 itemX += 20;
             }
-            g.pose().popPose();
+
+            g.pose().popMatrix();
         }
 
         if (VisualSettings.enabled(VisualModule.TARGET_INFO)
                 && mc.hitResult instanceof EntityHitResult hit) {
             Entity target = hit.getEntity();
-            drawHudText(g, HudLayout.Element.TARGET_INFO,
-                    "Цель: " + target.getName().getString(), 0xFFFFAA55);
+            drawHudText(
+                    g,
+                    HudLayout.Element.TARGET_INFO,
+                    "Цель: " + target.getName().getString(),
+                    0xFFFFAA55
+            );
         }
 
         if (VisualSettings.enabled(VisualModule.BINDS)) {
@@ -154,9 +163,10 @@ public final class VisualClientEvents {
             int y = HudLayout.getY(HudLayout.Element.BINDS);
             float scale = HudLayout.getScale(HudLayout.Element.BINDS);
 
-            g.pose().pushPose();
-            g.pose().translate(x, y, 0);
-            g.pose().scale(scale, scale, 1.0F);
+            g.pose().pushMatrix();
+            g.pose().translate((float) x, (float) y);
+            g.pose().scale(scale, scale);
+
             int bindY = 0;
             for (VisualModule module : VisualModule.values()) {
                 if (module.implemented()
@@ -169,7 +179,8 @@ public final class VisualClientEvents {
                     bindY += 14;
                 }
             }
-            g.pose().popPose();
+
+            g.pose().popMatrix();
         }
 
         if (VisualSettings.enabled(VisualModule.DAMAGE_TINT) && mc.player.hurtTime > 0) {
@@ -178,16 +189,24 @@ public final class VisualClientEvents {
         }
     }
 
-    private static void drawHudText(GuiGraphics g, HudLayout.Element element, String text, int color) {
+    private static void drawHudText(
+            GuiGraphics g,
+            HudLayout.Element element,
+            String text,
+            int color
+    ) {
         Minecraft mc = Minecraft.getInstance();
         int x = HudLayout.getX(element, g.guiWidth());
         int y = HudLayout.getY(element);
         float scale = HudLayout.getScale(element);
-        g.pose().pushPose();
-        g.pose().translate(x, y, 0);
-        g.pose().scale(scale, scale, 1.0F);
+
+        g.pose().pushMatrix();
+        g.pose().translate((float) x, (float) y);
+        g.pose().scale(scale, scale);
+
         draw(g, mc, text, 0, 0, color);
-        g.pose().popPose();
+
+        g.pose().popMatrix();
     }
 
     private static void draw(
