@@ -133,6 +133,7 @@ public final class VisualClientEvents {
     private static void drawHudText(GuiGraphics g, HudLayout.Element element, String text, int color) {
         Minecraft mc = Minecraft.getInstance();
         int x = HudLayout.getX(element, g.guiWidth()), y = HudLayout.getY(element);
+        color = HudLayout.getColor(element, color);
         float scale = HudLayout.getScale(element);
         g.pose().pushMatrix(); g.pose().translate((float)x, (float)y); g.pose().scale(scale, scale);
         draw(g, mc, text, 0, 0, color); g.pose().popMatrix();
