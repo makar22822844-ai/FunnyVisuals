@@ -1,4 +1,4 @@
-
+=
 package ru.funnyvisuals.client;
 
 import net.minecraft.client.Minecraft;
@@ -16,7 +16,6 @@ import net.neoforged.neoforge.client.event.RenderGuiEvent;
 
 @EventBusSubscriber(modid = "funnyvisuals", value = Dist.CLIENT)
 public final class VisualClientEvents {
-    private static double previousGamma = -1.0;
     private static int particleCounter;
 
     private VisualClientEvents() {}
@@ -26,17 +25,7 @@ public final class VisualClientEvents {
         Minecraft mc = Minecraft.getInstance();
 
         if (mc.player == null || mc.level == null) {
-            restoreGamma(mc);
             return;
-        }
-
-        if (VisualSettings.enabled(VisualModule.FULLBRIGHT)) {
-            if (previousGamma < 0) {
-                previousGamma = mc.options.gamma().get();
-            }
-            mc.options.gamma().set(1.0);
-        } else {
-            restoreGamma(mc);
         }
 
         particleCounter++;
@@ -67,13 +56,6 @@ public final class VisualClientEvents {
                     z,
                     0.0, 0.025, 0.0
             );
-        }
-    }
-
-    private static void restoreGamma(Minecraft mc) {
-        if (previousGamma >= 0) {
-            mc.options.gamma().set(previousGamma);
-            previousGamma = -1.0;
         }
     }
 
