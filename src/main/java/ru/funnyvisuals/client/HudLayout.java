@@ -16,9 +16,10 @@ public final class HudLayout {
     public enum Element {
         FPS("FPS", 8, 8),
         COORDS("Координаты", 8, 21),
-        COOLDOWNS("Кулдаун атаки", 8, 34),
-        ARMOR("ArmorHUD", 8, 49),
-        TARGET_INFO("Target Info", 8, 73),
+        WAYPOINTS("Waypoints", 8, 34),
+        COOLDOWNS("Кулдаун атаки", 8, 49),
+        ARMOR("ArmorHUD", 8, 64),
+        TARGET_INFO("Target Info", 8, 88),
         BINDS("Active Binds", -1, 8);
 
         private final String title;

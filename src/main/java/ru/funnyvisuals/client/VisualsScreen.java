@@ -93,7 +93,10 @@ public final class VisualsScreen extends Screen {
                     (VisualSettings.enabled(module) ? "ВКЛ" : "ВЫКЛ");
             String label = module.title() + "  ·  " + state;
             Button button = Button.builder(Component.literal(label), b -> {
-                if (module.implemented()) {
+                if (module == VisualModule.WAYPOINTS) {
+                    VisualSettings.set(VisualModule.WAYPOINTS, true);
+                    minecraft.setScreen(new WaypointsScreen(this));
+                } else if (module.implemented()) {
                     VisualSettings.toggle(module);
                     init();
                 }
@@ -134,7 +137,7 @@ public final class VisualsScreen extends Screen {
 
     private Category categoryOf(VisualModule module) {
         return switch (module) {
-            case SKY, TIME, WORLD_PARTICLES, TRAILS -> Category.WORLD;
+            case SKY, TIME, WORLD_PARTICLES, TRAILS, WAYPOINTS -> Category.WORLD;
             case ARMOR_HUD, BINDS, COOLDOWNS, FPS, COORDS, TARGET_INFO -> Category.HUD;
             case HAND_ANIMATION, SWORD_STYLE, HIT_SOUNDS, DAMAGE_TINT -> Category.PLAYER;
             case FULLBRIGHT, ESP, ENTITY_BOXES -> Category.EXTRA;

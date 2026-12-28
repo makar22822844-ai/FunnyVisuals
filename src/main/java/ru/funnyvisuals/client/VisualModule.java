@@ -11,6 +11,7 @@ public enum VisualModule {
     FPS("FPS", "Счётчик кадров"),
     COORDS("Координаты", "Позиция игрока"),
     TARGET_INFO("Target Info", "Информация о существе под прицелом"),
+    WAYPOINTS("Waypoints", "Метки и расстояние до выбранной точки"),
     SKY("Небо и туман", "Скоро: цветовые палитры мира"),
     TIME("Время суток", "Скоро: клиентское время"),
     ESP("ESP", "Скоро: подсветка сущностей"),
@@ -33,7 +34,7 @@ public enum VisualModule {
     public boolean implemented() {
         return switch (this) {
             case FULLBRIGHT, TRAILS, WORLD_PARTICLES, DAMAGE_TINT, ARMOR_HUD,
-                    BINDS, COOLDOWNS, FPS, COORDS, TARGET_INFO -> true;
+                    BINDS, COOLDOWNS, FPS, COORDS, TARGET_INFO, WAYPOINTS -> true;
             default -> false;
         };
     }

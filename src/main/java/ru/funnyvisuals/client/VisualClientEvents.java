@@ -103,6 +103,19 @@ public final class VisualClientEvents {
             );
         }
 
+        // Waypoints: выбранная метка, расстояние и направление
+        if (VisualSettings.enabled(VisualModule.WAYPOINTS)) {
+            WaypointManager.Waypoint waypoint = WaypointManager.selected();
+            if (waypoint != null) {
+                double distance = WaypointManager.distanceTo(waypoint);
+                String waypointText = distance < 0
+                        ? waypoint.name() + " · другой мир"
+                        : waypoint.name() + " · " + Math.round(distance)
+                                + " блоков " + WaypointManager.directionTo(waypoint);
+                drawHudText(g, HudLayout.Element.WAYPOINTS, waypointText, 0xFFB7F7D8);
+            }
+        }
+
         // Перезарядка атаки
         if (VisualSettings.enabled(VisualModule.COOLDOWNS)) {
             float cooldown = mc.player.getAttackStrengthScale(0.0F);
