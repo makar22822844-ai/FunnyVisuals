@@ -86,52 +86,40 @@ public final class VisualClientEvents {
         }
 
         GuiGraphics g = event.getGuiGraphics();
-        int y = 8;
 
         if (VisualSettings.enabled(VisualModule.FPS)) {
-            draw(g, mc, "FPS: " + mc.getFps(), 8, y, 0xFFFFFF);
-            y += 12;
+            drawHudText(g, HudLayout.Element.FPS, "FPS: " + mc.getFps(), 0xFFFFFF);
         }
 
         if (VisualSettings.enabled(VisualModule.COORDS)) {
-            draw(
-                    g, mc,
-                    String.format(
-                            "XYZ: %.1f / %.1f / %.1f",
-                            mc.player.getX(),
-                            mc.player.getY(),
-                            mc.player.getZ()
-                    ),
-                    8, y, 0xDDEEFF
+            String coordinates = String.format(
+                    java.util.Locale.ROOT,
+                    "XYZ: %.1f / %.1f / %.1f",
+                    mc.player.getX(), mc.player.getY(), mc.player.getZ()
             );
-            y += 12;
+            drawHudText(g, HudLayout.Element.COORDS, coordinates, 0xDDEEFF);
         }
 
         if (VisualSettings.enabled(VisualModule.COOLDOWNS)) {
             float cooldown = mc.player.getAttackStrengthScale(0.0F);
+            int x = HudLayout.getX(HudLayout.Element.COOLDOWNS, g.guiWidth());
+            int y = HudLayout.getY(HudLayout.Element.COOLDOWNS);
+            float scale = HudLayout.getScale(HudLayout.Element.COOLDOWNS);
+
+            g.pose().pushPose();
+            g.pose().translate(x, y, 0);
+            g.pose().scale(scale, scale, 1.0F);
             int width = 82;
-            int x = 8;
-            int barY = y + 2;
-
-            g.fill(x, barY, x + width, barY + 6, 0xA0000000);
-            g.fill(
-                    x, barY,
-                    x + Math.round(width * cooldown),
-                    barY + 6,
-                    0xFF55DDAA
-            );
-
-            draw(
-                    g, mc,
-                    "Атака " + Math.round(cooldown * 100) + "%",
-                    x + width + 5, y, 0xFFFFFF
-            );
-            y += 13;
+            g.fill(0, 2, width, 8, 0xA0000000);
+            g.fill(0, 2, Math.round(width * cooldown), 8, 0xFF55DDAA);
+            draw(g, mc, "Атака " + Math.round(cooldown * 100) + "%", width + 5, 0, 0xFFFFFF);
+            g.pose().popPose();
         }
 
         if (VisualSettings.enabled(VisualModule.ARMOR_HUD)) {
-            int x = 8;
-
+            int x = HudLayout.getX(HudLayout.Element.ARMOR, g.guiWidth());
+            int y = HudLayout.getY(HudLayout.Element.ARMOR);
+            float scale = HudLayout.getScale(HudLayout.Element.ARMOR);
             EquipmentSlot[] armorSlots = {
                     EquipmentSlot.HEAD,
                     EquipmentSlot.CHEST,
@@ -139,66 +127,67 @@ public final class VisualClientEvents {
                     EquipmentSlot.FEET
             };
 
+            g.pose().pushPose();
+            g.pose().translate(x, y, 0);
+            g.pose().scale(scale, scale, 1.0F);
+            int itemX = 0;
             for (EquipmentSlot slot : armorSlots) {
                 ItemStack stack = mc.player.getItemBySlot(slot);
-
                 if (!stack.isEmpty()) {
-                    g.renderItem(stack, x, y);
-                    g.renderItemDecorations(mc.font, stack, x, y);
+                    g.renderItem(stack, itemX, 0);
+                    g.renderItemDecorations(mc.font, stack, itemX, 0);
                 }
-
-                x += 20;
+                itemX += 20;
             }
-
-            y += 20;
+            g.pose().popPose();
         }
 
         if (VisualSettings.enabled(VisualModule.TARGET_INFO)
                 && mc.hitResult instanceof EntityHitResult hit) {
             Entity target = hit.getEntity();
-
-            draw(
-                    g, mc,
-                    "Цель: " + target.getName().getString(),
-                    8, y, 0xFFFFAA55
-            );
-            y += 12;
+            drawHudText(g, HudLayout.Element.TARGET_INFO,
+                    "Цель: " + target.getName().getString(), 0xFFFFAA55);
         }
 
         if (VisualSettings.enabled(VisualModule.BINDS)) {
-            int x = g.guiWidth() - 112;
-            int bindY = 8;
+            int x = HudLayout.getX(HudLayout.Element.BINDS, g.guiWidth());
+            int y = HudLayout.getY(HudLayout.Element.BINDS);
+            float scale = HudLayout.getScale(HudLayout.Element.BINDS);
 
+            g.pose().pushPose();
+            g.pose().translate(x, y, 0);
+            g.pose().scale(scale, scale, 1.0F);
+            int bindY = 0;
             for (VisualModule module : VisualModule.values()) {
                 if (module.implemented()
                         && module != VisualModule.BINDS
                         && VisualSettings.enabled(module)) {
-
-                    String text = module.title();
-                    int w = mc.font.width(text);
-
-                    g.fill(
-                            x - 4, bindY - 2,
-                            x + w + 4, bindY + 10,
-                            0x90000000
-                    );
-
-                    draw(g, mc, text, x, bindY, 0xFFB7F7D8);
+                    String label = module.title();
+                    int textWidth = mc.font.width(label);
+                    g.fill(-4, bindY - 2, textWidth + 4, bindY + 10, 0x90000000);
+                    draw(g, mc, label, 0, bindY, 0xFFB7F7D8);
                     bindY += 14;
                 }
             }
+            g.pose().popPose();
         }
 
-        if (VisualSettings.enabled(VisualModule.DAMAGE_TINT)
-                && mc.player.hurtTime > 0) {
+        if (VisualSettings.enabled(VisualModule.DAMAGE_TINT) && mc.player.hurtTime > 0) {
             int alpha = Math.min(75, mc.player.hurtTime * 5);
-
-            g.fill(
-                    0, 0,
-                    g.guiWidth(), g.guiHeight(),
-                    (alpha << 24) | 0x00FF2020
-            );
+            g.fill(0, 0, g.guiWidth(), g.guiHeight(), (alpha << 24) | 0x00FF2020);
         }
+    }
+
+    private static void drawHudText(GuiGraphics g, HudLayout.Element element, String text, int color) {
+        Minecraft mc = Minecraft.getInstance();
+        int x = HudLayout.getX(element, g.guiWidth());
+        int y = HudLayout.getY(element);
+        float scale = HudLayout.getScale(element);
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.pose().scale(scale, scale, 1.0F);
+        draw(g, mc, text, 0, 0, color);
+        g.pose().popPose();
     }
 
     private static void draw(
