@@ -67,6 +67,9 @@ public final class VisualsScreen extends Screen {
             page = 0;
             init();
         }).bounds(width / 2 + 85, top + 68, 55, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("HUD"), b ->
+                minecraft.setScreen(new HudEditorScreen(this)))
+                .bounds(width / 2 + 145, top + 68, 60, 20).build());
 
         visibleModules = filteredModules();
         int pages = Math.max(1, (visibleModules.size() + PER_PAGE - 1) / PER_PAGE);
