@@ -17,13 +17,20 @@ public final class VisualSettings {
     private static float hudScale = 1.0F;
 
     static {
-        for (VisualModule module : VisualModule.values()) ENABLED.put(module, false);
+        for (VisualModule module : VisualModule.values()) {
+            ENABLED.put(module, defaultEnabled(module));
+        }
         load();
     }
 
     private VisualSettings() {}
 
-    public static boolean enabled(VisualModule module) { return ENABLED.getOrDefault(module, false); }
+    private static boolean defaultEnabled(VisualModule module) {
+        // Make the two basic HUD readouts visible on a fresh installation.
+        return module == VisualModule.FPS || module == VisualModule.COORDS;
+    }
+
+    public static boolean enabled(VisualModule module) { return ENABLED.getOrDefault(module, defaultEnabled(module)); }
     public static float hudScale() { return hudScale; }
 
     public static void changeHudScale(float amount) {
@@ -42,7 +49,8 @@ public final class VisualSettings {
     }
 
     public static void reset() {
-        for (VisualModule module : VisualModule.values()) ENABLED.put(module, false);
+        for (VisualModule module : VisualModule.values()) ENABLED.put(module, defaultEnabled(module));
+        hudScale = 1.0F;
         save();
     }
 
@@ -53,7 +61,8 @@ public final class VisualSettings {
             catch (IOException ignored) { }
         }
         for (VisualModule module : VisualModule.values()) {
-            ENABLED.put(module, Boolean.parseBoolean(properties.getProperty(module.name(), "false")));
+            ENABLED.put(module, Boolean.parseBoolean(
+                    properties.getProperty(module.name(), Boolean.toString(defaultEnabled(module)))));
         }
         try {
             hudScale = Math.max(0.5F, Math.min(2.5F,
