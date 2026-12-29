@@ -7,6 +7,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.network.chat.Component;
 
@@ -145,17 +146,23 @@ public final class VisualsScreen extends Screen {
         g.pose().popMatrix();
     }
 
-    @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        return super.mouseClicked(toLogicalX(mouseX), toLogicalY(mouseY), button);
+    @Override public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        MouseButtonEvent scaled = new MouseButtonEvent(
+                toLogicalX(event.x()), toLogicalY(event.y()), event.buttonInfo());
+        return super.mouseClicked(scaled, doubleClick);
     }
 
-    @Override public boolean mouseReleased(double mouseX, double mouseY, int button) {
-        return super.mouseReleased(toLogicalX(mouseX), toLogicalY(mouseY), button);
+    @Override public boolean mouseReleased(MouseButtonEvent event) {
+        MouseButtonEvent scaled = new MouseButtonEvent(
+                toLogicalX(event.x()), toLogicalY(event.y()), event.buttonInfo());
+        return super.mouseReleased(scaled);
     }
 
-    @Override public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+    @Override public boolean mouseDragged(MouseButtonEvent event, double dragX, double dragY) {
         float scale = uiScale();
-        return super.mouseDragged(toLogicalX(mouseX), toLogicalY(mouseY), button, dragX / scale, dragY / scale);
+        MouseButtonEvent scaled = new MouseButtonEvent(
+                toLogicalX(event.x()), toLogicalY(event.y()), event.buttonInfo());
+        return super.mouseDragged(scaled, dragX / scale, dragY / scale);
     }
 
     @Override public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
