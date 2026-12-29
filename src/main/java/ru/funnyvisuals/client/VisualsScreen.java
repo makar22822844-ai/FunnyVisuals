@@ -27,7 +27,7 @@ public final class VisualsScreen extends Screen {
 
     @Override protected void init() {
         clearWidgets();
-        int top = Math.max(12, (height - 300) / 2);
+        int top = Math.max(12, (height - 320) / 2);
         int categoryY = top + 39, categoryWidth = 80, categoryGap = 5;
         Category[] categories = Category.values();
         int totalWidth = categories.length * categoryWidth + (categories.length - 1) * categoryGap;
@@ -54,7 +54,7 @@ public final class VisualsScreen extends Screen {
         int pages = Math.max(1, (visibleModules.size() + PER_PAGE - 1) / PER_PAGE);
         page = Math.max(0, Math.min(page, pages - 1));
         int start = page * PER_PAGE, end = Math.min(start + PER_PAGE, visibleModules.size());
-        int gridTop = top + 101, cardWidth = 205, cardGap = 10;
+        addRenderableWidget(Button.builder(Component.literal("−"), b -> { VisualSettings.changeHudScale(-0.1F); init(); })\n                .bounds(width / 2 - 62, top + 91, 28, 20).build());\n        addRenderableWidget(Button.builder(Component.literal("+"), b -> { VisualSettings.changeHudScale(0.1F); init(); })\n                .bounds(width / 2 + 34, top + 91, 28, 20).build());\n\n        int gridTop = top + 117, cardWidth = 205, cardGap = 10;
         int gridLeft = width / 2 - (cardWidth * 2 + cardGap) / 2;
         for (int i = start; i < end; i++) {
             VisualModule module = visibleModules.get(i);
@@ -72,7 +72,7 @@ public final class VisualsScreen extends Screen {
             button.active = module.implemented();
             addRenderableWidget(button);
         }
-        int footerY = top + 269;
+        int footerY = top + 287;
         addRenderableWidget(Button.builder(Component.literal("←"), b -> { page = Math.max(0, page - 1); init(); })
                 .bounds(width / 2 - 145, footerY, 42, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Сбросить всё"), b -> { VisualSettings.reset(); init(); })
@@ -104,16 +104,16 @@ public final class VisualsScreen extends Screen {
     }
     @Override public void render(GuiGraphics g, int mx, int my, float pt) {
         g.fill(0, 0, width, height, 0xD9080D16);
-        int left = (width - PANEL_WIDTH) / 2, top = Math.max(12, (height - 300) / 2);
-        g.fill(left, top, left + PANEL_WIDTH, top + 300, 0xF018202D);
+        int left = (width - PANEL_WIDTH) / 2, top = Math.max(12, (height - 320) / 2);
+        g.fill(left, top, left + PANEL_WIDTH, top + 320, 0xF018202D);
         g.fill(left, top, left + PANEL_WIDTH, top + 3, 0xFF63D6B0);
         g.drawCenteredString(font, "FUNNYVISUALS", width / 2, top + 12, 0xFFFFFFFF);
-        g.drawCenteredString(font, "Панель управления визуальными модулями", width / 2, top + 25, 0xFF9EADBF);
+        g.drawCenteredString(font, "Панель управления визуальными модулями", width / 2, top + 25, 0xFF9EADBF);\n        g.drawCenteredString(font, "Масштаб HUD: " + String.format(java.util.Locale.ROOT, "%.1fx", VisualSettings.hudScale()),\n                width / 2, top + 96, 0xFFB8C6D8);
         super.render(g, mx, my, pt);
         int pages = Math.max(1, (visibleModules.size() + PER_PAGE - 1) / PER_PAGE);
         g.drawCenteredString(font, visibleModules.isEmpty() ? "Ничего не найдено" : ("Страница " + (page + 1) + " / " + pages),
-                width / 2, top + 249, 0xFFB8C6D8);
-        g.drawCenteredString(font, "Настройки сохраняются автоматически", width / 2, top + 291, 0xFF8292A6);
+                width / 2, top + 267, 0xFFB8C6D8);
+        g.drawCenteredString(font, "Настройки сохраняются автоматически", width / 2, top + 311, 0xFF8292A6);
     }
     @Override public boolean keyPressed(KeyEvent event) {
         int key = event.key();
