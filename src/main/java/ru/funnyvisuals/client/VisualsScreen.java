@@ -107,8 +107,29 @@ public final class VisualsScreen extends Screen {
             case FULLBRIGHT, ESP, ENTITY_BOXES -> Category.EXTRA;
         };
     }
+    private float uiScale() {
+        // Scale the complete menu (panel, labels, buttons and button text) to the
+        // available GUI resolution while keeping the original layout proportions.
+        float fit = Math.min(width / 854.0F, height / 480.0F);
+        return Math.max(0.70F, Math.min(1.65F, fit));
+    }
+
+    private double toLogicalX(double x) {
+        return width / 2.0 + (x - width / 2.0) / uiScale();
+    }
+
+    private double toLogicalY(double y) {
+        return height / 2.0 + (y - height / 2.0) / uiScale();
+    }
+
     @Override public void render(GuiGraphics g, int mx, int my, float pt) {
         g.fill(0, 0, width, height, 0xD9080D16);
+        float scale = uiScale();
+        g.pose().pushMatrix();
+        g.pose().translate(width / 2.0F, height / 2.0F);
+        g.pose().scale(scale, scale);
+        g.pose().translate(-width / 2.0F, -height / 2.0F);
+
         int left = (width - PANEL_WIDTH) / 2, top = Math.max(12, (height - 320) / 2);
         g.fill(left, top, left + PANEL_WIDTH, top + 320, 0xF018202D);
         g.fill(left, top, left + PANEL_WIDTH, top + 3, 0xFF63D6B0);
@@ -116,11 +137,29 @@ public final class VisualsScreen extends Screen {
         g.drawCenteredString(font, "Панель управления визуальными модулями", width / 2, top + 25, 0xFF9EADBF);
         g.drawCenteredString(font, "Масштаб HUD: " + String.format(java.util.Locale.ROOT, "%.1fx", VisualSettings.hudScale()),
                 width / 2, top + 96, 0xFFB8C6D8);
-        super.render(g, mx, my, pt);
+        super.render(g, (int) Math.round(toLogicalX(mx)), (int) Math.round(toLogicalY(my)), pt);
         int pages = Math.max(1, (visibleModules.size() + PER_PAGE - 1) / PER_PAGE);
         g.drawCenteredString(font, visibleModules.isEmpty() ? "Ничего не найдено" : ("Страница " + (page + 1) + " / " + pages),
                 width / 2, top + 267, 0xFFB8C6D8);
         g.drawCenteredString(font, "Настройки сохраняются автоматически", width / 2, top + 311, 0xFF8292A6);
+        g.pose().popMatrix();
+    }
+
+    @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        return super.mouseClicked(toLogicalX(mouseX), toLogicalY(mouseY), button);
+    }
+
+    @Override public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        return super.mouseReleased(toLogicalX(mouseX), toLogicalY(mouseY), button);
+    }
+
+    @Override public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+        float scale = uiScale();
+        return super.mouseDragged(toLogicalX(mouseX), toLogicalY(mouseY), button, dragX / scale, dragY / scale);
+    }
+
+    @Override public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        return super.mouseScrolled(toLogicalX(mouseX), toLogicalY(mouseY), scrollX, scrollY);
     }
     @Override public boolean keyPressed(KeyEvent event) {
         int key = event.key();
