@@ -8,15 +8,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.phys.EntityHitResult;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 
-@EventBusSubscriber(modid = "funnyvisuals", value = Dist.CLIENT)
 public final class VisualClientEvents {
     private static int particleCounter;
-    private VisualClientEvents() {}
+    public VisualClientEvents() {}
 
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
