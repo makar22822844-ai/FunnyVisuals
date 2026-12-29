@@ -13,7 +13,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 
-@EventBusSubscriber(modid = "funnyvisuals", value = Dist.CLIENT)
+@EventBusSubscriber(modid = "funnyvisuals", value = Dist.CLIENT, bus = EventBusSubscriber.Bus.GAME)
 public final class VisualClientEvents {
     private static int particleCounter;
     private VisualClientEvents() {}
