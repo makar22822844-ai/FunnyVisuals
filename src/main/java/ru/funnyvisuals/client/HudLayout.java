@@ -29,7 +29,7 @@ public final class HudLayout {
     private HudLayout() {}
     public static int getX(Element e, int w) { return X.getOrDefault(e, e.defaultX < 0 ? Math.max(0, w - 120) : e.defaultX); }
     public static int getY(Element e) { return Y.getOrDefault(e, e.defaultY); }
-    public static float getScale(Element e) { return SCALE.getOrDefault(e, 1.0F); }
+    public static float getScale(Element e) { return SCALE.getOrDefault(e, 1.0F) * VisualSettings.hudScale(); }
     public static int getColor(Element e, int fallback) { int i = COLOR.getOrDefault(e, -1); return i < 0 ? fallback : COLORS[Math.floorMod(i, COLORS.length)]; }
     public static String colorName(Element e) { int i = COLOR.getOrDefault(e, 0); return COLOR_NAMES[Math.floorMod(i, COLOR_NAMES.length)]; }
     public static void cycleColor(Element e) { COLOR.put(e, (COLOR.getOrDefault(e, -1) + 1) % COLORS.length); save(); }
